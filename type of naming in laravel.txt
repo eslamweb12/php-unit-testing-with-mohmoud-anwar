@@ -1,0 +1,13 @@
+type of naming in laravel
+ 
+ 1-snake_case
+   * it will be small of every word and have an underscor between the words like  => snake_case
+
+ 2-camlCase 
+   *it will be samll for the first letter of the first  word and the other words will be capital  like  =>camelCaseTest
+
+ 3-PascaleCase 
+   *it will be the first letter of every word is capital like =>PascaleCase
+
+ 4-kabab-case
+  *it will be all words small and have - between the words kabab-case

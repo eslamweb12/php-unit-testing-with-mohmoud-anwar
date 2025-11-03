@@ -1,0 +1,41 @@
+how to configure xdebug with php
+
+xdebug we use it to know the coverage of the testing he tell you the percentage of testing that you cover in your project 
+
+
+*first you should know the version of php to install xdebug and then install the xdebug depend on this version
+
+*then you should put this file of xdebug in the ext in the php in xammp folder  
+
+* and you should update the file of php setting with this 
+  
+ zend_extension=the path xdebug file 
+
+ xdebug.mode=debug,coverage
+ 
+ xdebug.start_with_request=yes
+
+ xdebug.client_host=127.0.0.1
+ 
+ xdebug.client_port=9003
+
+
+
+*then you should start the apatch 
+
+
+* and show the version php -v
+
+ if you see xdebug this mean that you have install the xdebug successfully
+
+
+*how to know the coverage 
+ php artisan test --coverage  ==> will show you the coverage
+
+* how to tell him that coverage min is 95 
+ php artisan test --coverage --min=95
+
+ he will test that you did and at the end of it if it less the coverage of your code less than 95 he tell you this it is less than 95
+
+ 
+

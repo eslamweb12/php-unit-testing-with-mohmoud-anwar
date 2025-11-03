@@ -1,0 +1,28 @@
+testing authrization if he is user  to get index of categories and if you are not a user redirect to login 
+
+ public function test_get_index_page(){
+  
+ $response=$this->get(route('categories.index'));
+
+ $response->assertStatus(302)
+ ->assertRedirect(route('login'));
+}
+
+ public function test_go_to_create_page(){
+  
+ $response=$this->get(route('categories.create'));
+
+ $response->assertStatus(302)
+ ->assertRedirect(route('login'));
+}
+
+
+ public function test_store_category(){
+ $category=Category::factory()->create();
+
+  
+ $response=$this->post(route('categories.store',$category));
+
+ $response->assertStatus(302)
+ ->assertRedirect(route('login'));
+}

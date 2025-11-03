@@ -1,0 +1,99 @@
+type of testing 
+
+*manual 
+  1-white testing => you have a full code awareness
+  
+  2-black testing => No code awareness
+  
+  3-gray testing => mix between white & back
+
+ 
+*automation testing
+ it is to use any tool for testing 
+
+
+
+
+                            ****what is the diffrence between unittest & feature test *****
+
+* unit test
+  the folder of unit test we use the files in side it if we want to test a unite of code like the helper method or service
+
+*feature test  
+  we use the files that inside the feature test if we want to test products modulefor example 
+
+
+
+important notes for testing 
+  * you have an environment for testing that is phpunit.xmt file  but you can make a copy of .env and name it 
+   .env.testing
+
+* creating testing
+ php artisan make:test CategoryTest => this will make a feature test 
+
+ php artisan make:test --phpunit  => this will make a feature test
+
+ php artisan make:test --unit => this is will make a unittest
+ 
+ php artisan make:test --phpunit --force  => this is will make a feature test and if  exist it will override it 
+
+
+
+
+* how to run the tests 
+ 1-php artisan test
+ 
+ 2-./vendor/bin/phpunit
+
+
+
+* how to run specific suite
+
+  1-if you want to run the test depend on the suite that exists in the phpunit.xml
+
+     php test --testsuit=Unit    => thi will run the tests in the Unit 
+
+  
+
+    php test --testsuit=Feature    => thi will run the tests in the Feature
+
+*what about this suit
+ the suit exists in the phpunit.xml and this it
+
+  <testsuites>
+        <testsuite name="Unit">
+            <directory>tests/Unit</directory>
+        </testsuite>
+        <testsuite name="Feature">
+            <directory>tests/Feature</directory>
+        </testsuite>
+  </testsuites> 
+
+  
+
+
+* how to run test specific file 
+
+    php artisan test --filter=CategoryTest
+
+* how to run specific function 
+    
+    php artisan test test_category_example 
+
+
+
+
+
+**how to name the class and functions of test to follow the name convension
+
+  *to naming the calss it should a suffix Test at the end of the name like =>CategoryTest
+  *to naming the function should have a prefix at the begining of the name of it like =>test_example_one
+
+
+  the naming that avaliable for testing are
+   *Camelcase
+   *snake_case
+
+  but the PascaleCase and the kabab-case not supported 
+
+ 

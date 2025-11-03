@@ -1,0 +1,18 @@
+refactor code of testing
+
+ instead of creating user by factory you can use this function setUp
+
+ public function setUp(){
+  
+  parent::setUp();
+  $this->actingAs(User::factory()->create(4));
+
+ }
+
+
+this function should be ate the beginning of the class of testing to use it 
+
+
+in the other function now you can use without using actingAs to be auth user
+
+ $response=$this->get('categories') // instead of  $user=User::factory()->create; & $response=$this->actingAs($user)->get()

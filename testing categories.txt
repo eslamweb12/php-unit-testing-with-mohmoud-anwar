@@ -1,0 +1,70 @@
+test cases for categories
+
+test that the view of cateired that is view correctly with auth user
+
+
+ public function test_categories_view_open_successfully(){
+  
+  //create user as an auth person
+
+  $user=User::factory()->create();
+  
+  $response=$this->actingAs($user)->get('index')  //actingAs we use it as a user auth 
+
+  
+  $response=$this->assertStatus(200);
+ 
+  
+  $response=$this->assertViewIs('categories.index');
+
+  
+  $response=$this->assertSeeText('add new category');
+ 
+ 
+ }
+
+
+
+
+**test the categories that exits in the database
+
+ public funcion test_categories_eixts_in_database(){
+ 
+  $user=User::factory()->create();
+  $category=Category::factory()->count(4)create();
+
+  $response=$this->actingAs($user)->get('/categories');
+  $response->assertViewHas('categores',function(){
+  
+  return $categories->count()===4;
+  
+   )
+
+ }
+
+
+**test pagination works as expected
+
+ public funcion test_categories_eixts_in_database(){
+ 
+  $user=User::factory()->create();
+  $category=Category::factory()->count(15)create();
+
+
+  $response=$this->actingAs($user)->get('/categories');
+  $response->assertViewHas('categores',function(){
+  
+  return $categories->count()===4;
+  
+   )
+  //test the second page 
+  $response=$this->actingAs($user)->get('/categories?page=2');
+  $response->assertViewHas('categores',function(){
+  
+  return $categories->count()===10;
+  
+   )
+
+ }
+
+

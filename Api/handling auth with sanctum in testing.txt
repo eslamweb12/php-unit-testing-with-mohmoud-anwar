@@ -1,0 +1,52 @@
+test sanctum auth api
+
+public function setUp(){
+ 
+ Sanctum::actingAs(User::factory()->create());
+
+}
+
+
+and in every function it will auth as this functio runs before any funtion 
+
+but if you want to exclude specific function you can do this the function that i will write will exclude the auth from 
+ this function 
+
+public function setUp(){
+ 
+ if($this->name()!=='test_get_categories_without_auth_user'){
+ 
+  Sanctum::actingAs(
+   User::factory()->create()
+  );
+
+  }
+
+
+}
+
+
+// you can also sparate the auth function in a nother function 
+
+ public function authenticate_user(){
+  
+ Sanctum::actingAs(
+  
+  User::factory()->create()
+
+ );
+
+}
+
+
+and you can use this funtion authenticate_user in any function to use auth user
+
+ public function test_by_auth_get_listing_of_categories(){
+
+ $this->authenticate_user();  // it will be auth
+ and so on 
+
+}
+
+
+ 

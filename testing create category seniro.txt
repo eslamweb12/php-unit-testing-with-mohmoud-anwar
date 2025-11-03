@@ -1,0 +1,50 @@
+test creating category  function
+
+public function test_create_category() {
+ 
+ $categories=Category::factory()->make();
+ 
+ $response=$this->actingAs($this->user)->post(route('categories.store',$category->toArray);
+
+ $response->assertStatus(302);
+ ->assertRedirect(route('categories.index'))
+ ->assertSessionHas('success','category created successfully')
+
+
+ $this->assertDatabaseHas('categories',$category->toArray());
+
+
+
+// testing validation error categories
+
+ public function test_validation_of_creating_category(){
+ 
+ $category=[
+  'name'=>'category one',
+  'description'=>'description for categories'
+ ];
+ 
+ $response=$this->actingAs($this->user)->post('categories.store',$categor);
+ $response->assertStatus(302);
+
+ // this is line will display the all errors 
+
+ $assertSessionHasErrors('errors');
+
+ $this->assertDatabaseMissing('categories',$category);
+
+ }
+
+
+// if you want to check if any field is optional dont send it or dont but it in the array of creating
+
+
+notes 
+what is the diffrence between assertSeeText and assertSee in asserting ?
+the diffrence that we use assertSeeText with function show as it is static not avaliable for updating
+
+ but we use assertSee with function edit as it is can updated but take care also this is this blade only
+
+
+ 
+ 

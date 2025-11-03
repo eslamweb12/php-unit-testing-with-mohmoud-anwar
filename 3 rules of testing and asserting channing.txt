@@ -1,0 +1,49 @@
+3 rules of testing and assertion channing
+
+ 1-arrange  
+  in this rule you create or do any thing and arrange the data
+
+
+ 2-acting
+  in this rule you acting like the user that for example
+
+
+ 3-assert 
+  in this rule you assert and return response 
+
+ example for this 
+  
+ **test the categories that exits in the database
+
+ public funcion test_categories_eixts_in_database(){
+
+  //arrange
+  $user=User::factory()->create();
+  $category=Category::factory()->count(4)create();
+
+  //acting
+  $response=$this->actingAs($user)->get('/categories');
+
+  //asserting
+  $response->assertViewHas('categores',function(){
+  
+  return $categories->count()===4;
+  
+   )
+
+ }
+
+
+
+
+* what is the channing 
+ instead of you you write 
+ $response->assertView();
+ $response->assertViewIs();
+
+
+ you can do this
+ $response->
+  asserview()
+  ->assertViewIs();
+ 

@@ -1,0 +1,62 @@
+testing functions in api
+
+//create function test
+public function test_create_category(){
+
+ $category=Category::factory()->make();
+ 
+ $response=$this->postJson('/api/categories');
+ 
+ $response->
+  assertStatus(201)
+  ->assertJsonFragment(['name'=>$category->name]);  // this line confirm that the $category has this name 
+
+ }
+
+//show function test
+
+ public function test_show_category(){
+
+ $category=Category::factory()->make();
+ 
+ $respons=$this->getJson('api/categorie/{$category->id}');
+
+ $response->assertStatus(200)
+  ->assertJsonFragment(['name'=>$category->name]);
+ 
+ }
+
+//update function test
+ 
+ public functin test_update_category(){
+
+ $category=Category::factory()->create();
+
+ $updatedCategory=[
+ 
+ 'name'=>'new name',
+ 'description'=>'new description',
+ ];
+
+ $response=$this->putJson('/api/categories/{$category->id}',$updatedCategory);
+
+ $response->assertStatus(200)
+  ->assertJsonFragment('name'=>$udatedCategory['name']);
+
+ }
+
+
+
+//test function delete category
+
+ public function test_delete_category(){
+ 
+ $category=Category::factory()->create();
+ 
+ $response=$this->deleteJson('api/categories/$category->id');
+ 
+ $response->assertStatus(204);
+
+ }
+ 
+ 

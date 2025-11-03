@@ -1,0 +1,14 @@
+delete category
+
+ public function test_delete_categoy(){
+  
+ $category=Category::factory()->create();
+ 
+ $response=$this->actingAs($this->user)->delete(route('categories.destroy'));
+
+ $response->assertStatus(302)
+ ->assertSessionHas('success','category deleted successfully');
+
+ $this->assertDatabaseMissing('categories',$category);
+ 
+}

@@ -1,0 +1,10 @@
+how to test with database
+ at the begin for this you should make a copy of file .env to be .env.testing and you should create adatabase for testing 
+ to test database on it instead of it 
+
+ 
+ use database refresh trait in the file of testing  
+
+ the namespace is   => use Illuminate\Foundation\Testing\RefreshDatabase;
+
+ trait is =>     use RefreshDatabase;

@@ -1,0 +1,19 @@
+testing request
+
+class HomePageTest{
+  
+  public function test_request(){
+  
+   //testing url
+   $response=$this->get(route('index'));
+
+   //testing status
+   $response=$this->assertstatus(200);
+
+  //test view
+   $response=$this->assertViewIs('welcom');
+ 
+  //test txet exist in the view  
+   $response=$this->assertSeeText('laravel')
+   
+

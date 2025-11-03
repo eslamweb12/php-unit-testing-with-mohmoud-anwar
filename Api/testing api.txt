@@ -1,0 +1,32 @@
+testing api 
+
+//test get index of categories if you are auth 
+
+*note take care to add Json to every type of method in the request if you test api like getJson,postJson,patchJson and so 
+ on
+
+ public function test_prevent_unauth_user_from_getting_user(){
+ 
+  $response=$this->getJson('/api/categories');
+
+ 
+  $response->assertStatus(401);
+
+ }
+
+
+
+//test get list of categories
+
+ public function test_get_list_of_categories(){
+ 
+  Category::factory()->create();
+
+  $response=$this->actingAs($this->user)->getJson('api/categories');
+
+  $response->assertStatus(200)
+  ->assertJsonCount(5,'data');
+
+}
+
+*notes that we have checked that the count is 5 and take care about function => assertJsonCount

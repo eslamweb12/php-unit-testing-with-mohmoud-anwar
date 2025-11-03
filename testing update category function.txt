@@ -1,0 +1,63 @@
+update category function
+
+public function test_update_category(){
+ $category=Category::factory()->create();
+
+ $updatedCategory=[
+ 'name'=>'category update',
+  'description'=>'category description update',
+ ]
+
+ $response=$this->actingAs($this->user)->patch(route('category.update',$category),updatedCategory);
+
+ $response->assertStatus(302)
+  ->assertRedirect('categories.index')
+  ->assertSessionHas('success','category updated successfully')
+  ->assertDatabaseHas('categories',$updatedCategory)
+  ->assertDatabaseMissing('categories',$category);
+
+ }
+
+
+
+//testing name of the category that must be at most 255  chars 
+
+ public function test_name_of_category_that_must_be_at_most_255(){
+
+ $category=Category::factory()->create();
+
+ $updatedCategory=[
+ 'name'=>str_repeate('c',256),
+  'description'=>'category description update',
+ ];
+
+ $response=$this->actingAs($this->user)->patch(route('category.update',$category),$updatedCategory);
+
+ $response->assertStatus(302)
+ ->assertSessionHasErrors('name')
+ ->assertDatabaseMissing('categories',$updateCategory);
+
+ }
+
+
+
+
+
+//test that the description is optional or nullable
+ 
+ public function test_check_the_description_is_optional()
+ {
+ 
+     $category=Category::factory()->create();
+
+    $updatedCategory=[
+     'name'=>str_repeate('c',256),
+    
+   ];
+
+    $response=$this->actingAs($this->user)->patch(route('category.update',$category),$updatedCategory);
+
+   $response->assertStatus(302)
+   ->assertSessionHas('success','category updated successfully')
+   
+

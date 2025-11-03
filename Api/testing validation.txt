@@ -1,0 +1,51 @@
+<?php
+
+namespace Tests\Feature;
+
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+use App\Models\User;
+
+class CategoryValidationTest extends TestCase
+{
+    use RefreshDatabase;
+
+    /**
+     * Test validation fails when title is missing.
+     */
+    public function test_category_creation_requires_title()
+    {
+        // Create an authenticated user (if route is protected)
+        $user = User::factory()->create();
+        $this->actingAs($user);
+
+        // Send POST request without title
+        $response = $this->postJson('/api/categories', [
+            // intentionally no 'title' field
+        ]);
+
+        // Assert validation error for 'title'
+        $response->assertStatus(422)
+                 ->assertJsonValidationErrors(['title']);
+    }
+
+    /**
+     * Test validation passes with valid title.
+     */
+    public function test_category_creation_with_valid_title()
+    {
+        $user = User::factory()->create();
+        $this->actingAs($user);
+
+        $response = $this->postJson('/api/categories', [
+            'title' => 'Technology',
+        ]);
+
+        $response->assertStatus(201)
+                 ->assertJson([
+                     'data' => [
+                         'title' => 'Technology',
+                     ],
+                 ]);
+    }
+}
